@@ -130,7 +130,7 @@ class ConfigProcessor {
         ).convert(jsonDecode(schemaContent));
         writeSchemaToFile(
           formattedJson,
-          p.basenameWithoutExtension(config.schemaUrl!) + fileExtension,
+          p.basenameWithoutExtension(config.schemaUrl!) + '.' + config.name + fileExtension,
         );
       } else {
         writeSchemaToFile(

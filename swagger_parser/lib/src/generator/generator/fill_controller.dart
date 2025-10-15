@@ -93,7 +93,7 @@ final class FillController {
     required GeneratedFile? rootClient,
   }) {
     return GeneratedFile(
-      name: 'export.${config.language.fileExtension}',
+      name: 'export.${rootClient?.name ?? ''}',
       content: config.language.exportFileContent(
         restClients: restClients,
         dataClasses: dataClasses,

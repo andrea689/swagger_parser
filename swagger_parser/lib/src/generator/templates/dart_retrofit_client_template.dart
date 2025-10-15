@@ -23,6 +23,7 @@ String dartRetrofitClientTemplate({
   final sb = StringBuffer('''
 ${_convertImport(restClient)}${ioImport(parameterTypes, useMultipartFile: useMultipartFile)}import 'package:dio/dio.dart'${_hideHeaders(restClient, defaultContentType)};
 import 'package:retrofit/retrofit.dart';
+import 'dart:io' as io; // To fix Platform in retrofit
 ${dartImports(imports: restClient.imports, pathPrefix: '../models/')}
 part '${fileName ?? name.toSnake}.g.dart';
 
@@ -139,12 +140,12 @@ String _toParameter(UniversalRequestType parameter, bool useMultipartFile) {
   final deprecatedAnnotation = parameter.deprecated
       ? "    @Deprecated('This is marked as deprecated')\n"
       : '';
-
+      
   return '$deprecatedAnnotation    @${parameter.parameterType.type}'
       "(${parameter.name != null && !parameter.parameterType.isBody ? "${parameter.parameterType.isPart ? 'name: ' : ''}${_startWith$(parameter.name!) ? 'r' : ''}'${parameter.name}'" : ''}) "
       '${_required(parameter.type)}'
       '$parameterType '
-      '$keywordArguments${_defaultValue(parameter.type)},';
+      '$keywordArguments${['DateTime?', 'dynamic'].contains(parameterType) ? '' : _defaultValue(parameter.type)},';
 }
 
 String _contentTypeHeader(UniversalRequest request, String defaultContentType) {

@@ -335,7 +335,7 @@ String _jsonKey(UniversalType t) {
   if (t.jsonKey != null && t.name != t.jsonKey) {
     sb.write("    @JsonKey(name: '${protectJsonKey(t.jsonKey)}')\n");
   }
-  if (t.defaultValue != null) {
+  if (t.defaultValue != null && t.toSuitableType(ProgrammingLanguage.dart, useMultipartFile: false) != 'DateTime') {
     sb.write('    @Default(${_defaultValue(t)})\n');
   }
 
@@ -344,7 +344,7 @@ String _jsonKey(UniversalType t) {
 
 /// return required if isRequired
 String _required(UniversalType t) =>
-    t.isRequired && t.defaultValue == null ? 'required ' : '';
+    (t.isRequired && t.defaultValue == null) || t.toSuitableType(ProgrammingLanguage.dart, useMultipartFile: false) == 'DateTime' ? 'required ' : '';
 
 /// return defaultValue if have
 String _defaultValue(UniversalType t) =>
